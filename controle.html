@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Contrôle Showcase RZ</title>
+  <style>
+    body{background:black;color:gold;
+      display:flex;flex-direction:column;align-items:center;
+      justify-content:center;height:100vh;font-family:'Poppins',sans-serif;}
+    select,button{padding:10px;margin:10px;font-size:20px;background:gold;color:black;border:none;border-radius:8px;}
+  </style>
+</head>
+<body>
+  <h1>🎧 Contrôle Showcase RZ</h1>
+  <select id="songSelect">
+    <option value="(Yeah, yo, yo).mp3">Arezki et Ramzan</option>
+    <option value="Les-CMEs.mp3">Les CMEs</option>
+    <option value="Arezki,Adam,Ramzan.Maxime.mp3">Exclu 1</option>
+    <option value="Bilal.mp3">Exclu 2</option>
+    <option value="Couplet 1.mp3">Exclu 4</option>
+    <option value="Islem (1).mp3">Exclu 5</option>
+    <option value="Islem.mp3">Exclu 6</option>
+    <option value="Nouveau_projet (1).mp3">Exclu 7</option>
+    <option value="641.mp3">FREESTYLE SPECIALE CONCERT</option>
+  </select>
+  <button onclick="updateSong()">▶️ Jouer</button>
+
+  <script>
+    async function updateSong() {
+      const song = document.getElementById("songSelect").value;
+      await fetch("/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ song }),
+      });
+    }
+  </script>
+</body>
+</html>
+

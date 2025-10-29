@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>RZ Showcase</title>
+  <style>
+    body {
+      background:black; color:gold;
+      font-family:'Poppins',sans-serif;
+      text-align:center;
+      height:100vh;
+      display:flex; flex-direction:column;
+      justify-content:center; align-items:center;
+    }
+    h1 { font-size:4vw; }
+    h2 { font-size:3vw; margin-top:20px; }
+    audio { margin-top:40px; width:60%; }
+  </style>
+</head>
+<body>
+  <h1>🎤 RZ – SHOWCASE PRIVÉ</h1>
+  <h2 id="song">En attente...</h2>
+  <audio id="player" controls autoplay></audio>
+
+  <script>
+    const player = document.getElementById("player");
+    const songTitle = document.getElementById("song");
+
+    const eventSource = new EventSource("/song");
+    eventSource.onmessage = (event) => {
+      const song = event.data;
+      if (!song) return;
+      songTitle.innerText = song.replace(".mp3", "").replaceAll("-", " ");
+      player.src = `/musiques/${song}`;
+      player.play();
+    };
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,22 @@
+{
+  "name": "rz-screen",
+  "version": "1.0.0",
+  "description": "Affichage du Showcase Privé RZ (RZ Screen)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "RZ",
+    "Showcase",
+    "BRL",
+    "screen"
+  ],
+  "author": "Ramzou21",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
+
